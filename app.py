@@ -334,7 +334,6 @@ def home():
         cart_items=cart_items,
         cart_total=cart_total,
         cart_count=cart_count,
-        feedback=load_feedback(),
     )
 
 
@@ -452,18 +451,61 @@ def customer_dashboard():
 
 @app.route("/submit-feedback", methods=["POST"])
 def submit_feedback():
-    name = request.form.get("name", "Anonymous").strip()
+    name = request.form.get("name", "").strip()
+    email = request.form.get("email", "").strip()
+    rating = request.form.get("rating", "").strip()
     message = request.form.get("message", "").strip()
 
     if message:
         feedback = load_feedback()
-        feedback.append({
+        next_id = 1
+        if feedback:
+            next_id = max(item.get("id", 0) for item in feedback) + 1
+
+        feedback_entry = {
+            "id": next_id,
             "name": name if name else "Anonymous",
-            "message": message
-        })
+            "email": email,
+            "rating": rating if rating else "Not Provided",
+            "message": message,
+            "status": "New",
+            "submitted_at": datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+        }
+
+        feedback.append(feedback_entry)
         save_feedback(feedback)
 
     return redirect(url_for("home"))
+
+
+@app.route("/employee-feedback", methods=["GET"])
+@login_required("employee")
+def employee_feedback():
+    employee_name = session.get("employee_name", "Store Employee")
+    feedback = load_feedback()
+    feedback = sorted(feedback, key=lambda x: x.get("submitted_at", ""), reverse=True)
+
+    return render_template(
+        "employee_feedback.html",
+        employee_name=employee_name,
+        feedback=feedback
+    )
+
+
+@app.route("/update-feedback-status/<int:feedback_id>", methods=["POST"])
+@login_required("employee")
+def update_feedback_status(feedback_id):
+    new_status = request.form.get("status", "").strip()
+    feedback = load_feedback()
+
+    for item in feedback:
+        if item.get("id") == feedback_id:
+            if new_status:
+                item["status"] = new_status
+            break
+
+    save_feedback(feedback)
+    return redirect(url_for("employee_feedback"))
 
 
 @app.route("/employee-signin", methods=["GET"])
@@ -497,6 +539,7 @@ def employee_dashboard():
     employee_name = session.get("employee_name", "Store Employee")
     books = get_books()
     total_orders, total_revenue = get_sales_summary()
+    feedback_count = len(load_feedback())
 
     return render_template(
         "employee_dashboard.html",
@@ -505,6 +548,7 @@ def employee_dashboard():
         restock_message="",
         total_orders=total_orders,
         total_revenue=total_revenue,
+        feedback_count=feedback_count,
     )
 
 
@@ -541,6 +585,7 @@ def employee_restock():
         restock_message = "Inventory update could not be completed. Please enter a valid quantity."
 
     total_orders, total_revenue = get_sales_summary()
+    feedback_count = len(load_feedback())
 
     return render_template(
         "employee_dashboard.html",
@@ -549,6 +594,7 @@ def employee_restock():
         restock_message=restock_message,
         total_orders=total_orders,
         total_revenue=total_revenue,
+        feedback_count=feedback_count,
     )
 
 
@@ -810,6 +856,7 @@ def restore_backup():
     employee_name = request.form.get("employee_name", "").strip()
     success, message = restore_latest_backup()
     total_orders, total_revenue = get_sales_summary()
+    feedback_count = len(load_feedback())
 
     return render_template(
         "employee_dashboard.html",
@@ -818,6 +865,7 @@ def restore_backup():
         restock_message=message,
         total_orders=total_orders,
         total_revenue=total_revenue,
+        feedback_count=feedback_count,
     )
 
 
