@@ -819,7 +819,25 @@ def restore_backup():
         total_orders=total_orders,
         total_revenue=total_revenue,
     )
+@app.route("/create-backup", methods=["POST"])
+@login_required("employee")
+def create_backup():
+    employee_name = request.form.get("employee_name", "").strip()
+    backup_books()
+    total_orders, total_revenue = get_sales_summary()
+    feedback_count = len(load_feedback())
 
+return render_template(
+    "employee_dashboard.html",
+    employee_name=employee_name if employee_name else
+session.get("employee_name", "Store Employee"),
+    books=get_books(),
+    restock_message="Backup created successfully.", 
+    total_orders=total_orders,
+    total_revenue=total_revenue,
+    feedback_count=feedback_count, 
+)
+        
 
 @app.route("/logout")
 def logout():
