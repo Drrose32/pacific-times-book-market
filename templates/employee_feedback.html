@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Customer Feedback Review</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #eff6ff;
+            color: #12305b;
+            padding: 32px;
+            margin: 0;
+        }
+
+        .header {
+            background: #2563eb;
+            color: white;
+            border-radius: 18px;
+            padding: 24px 28px;
+            margin-bottom: 24px;
+        }
+
+        .header a {
+            display: inline-block;
+            margin-top: 10px;
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .feedback-card {
+            background: white;
+            border: 1px solid #bfdbfe;
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 18px;
+            box-shadow: 0 8px 18px rgba(37, 99, 235, 0.08);
+        }
+
+        .feedback-card h3 {
+            margin: 0 0 10px 0;
+            color: #1d4ed8;
+        }
+
+        .meta {
+            font-size: 14px;
+            color: #335c99;
+            margin-bottom: 12px;
+        }
+
+        .message {
+            margin-bottom: 14px;
+            line-height: 1.5;
+        }
+
+        select,
+        button {
+            padding: 10px 12px;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+
+        select {
+            border: 1px solid #93c5fd;
+        }
+
+        button {
+            background: #2563eb;
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+            margin-left: 8px;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>Customer Feedback Review</h1>
+        <p>Signed in as {{ employee_name }}</p>
+        <a href="/employee-dashboard">← Back to Dashboard</a>
+    </div>
+
+    {% if feedback %}
+        {% for item in feedback %}
+        <div class="feedback-card">
+            <h3>{{ item.name }}</h3>
+            <div class="meta">
+                Email: {{ item.email if item.email else 'Not Provided' }} |
+                Rating: {{ item.rating }} |
+                Submitted: {{ item.submitted_at }} |
+                Status: <strong>{{ item.status }}</strong>
+            </div>
+
+            <div class="message">{{ item.message }}</div>
+
+            <form method="POST" action="/update-feedback-status/{{ item.id }}">
+                <select name="status">
+                    <option value="New" {% if item.status == 'New' %}selected{% endif %}>New</option>
+                    <option value="Reviewed" {% if item.status == 'Reviewed' %}selected{% endif %}>Reviewed</option>
+                    <option value="Resolved" {% if item.status == 'Resolved' %}selected{% endif %}>Resolved</option>
+                </select>
+                <button type="submit">Update Status</button>
+            </form>
+        </div>
+        {% endfor %}
+    {% else %}
+        <p>No feedback has been submitted yet.</p>
+    {% endif %}
+</body>
+</html>
