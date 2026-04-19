@@ -149,6 +149,42 @@
             font-size: 22px;
         }
 
+        .panel h3 {
+            margin-top: 0;
+            margin-bottom: 12px;
+            color: #214fd1;
+            font-size: 18px;
+        }
+
+        .full-width-panel {
+            margin-top: 20px;
+        }
+
+        .procedure-list {
+            padding-left: 22px;
+            color: #335c99;
+            line-height: 1.7;
+            margin-top: 0;
+            margin-bottom: 18px;
+        }
+
+        .procedure-text {
+            color: #335c99;
+            margin-bottom: 18px;
+            line-height: 1.6;
+        }
+
+        .backup-actions {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        .backup-actions form {
+            margin: 0;
+        }
+
         table {
             width: 100%;
             border-collapse: collapse;
@@ -202,6 +238,21 @@
             background: #1f4fbf;
         }
 
+        .inline-button {
+            background: #2f64e0;
+            color: white;
+            border: none;
+            border-radius: 12px;
+            padding: 12px 18px;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .inline-button:hover {
+            background: #1f4fbf;
+        }
+
         @media (max-width: 1050px) {
             .dashboard-grid {
                 grid-template-columns: 1fr;
@@ -233,6 +284,10 @@
                 width: 100%;
                 text-align: center;
             }
+
+            .backup-actions {
+                flex-direction: column;
+            }
         }
     </style>
 </head>
@@ -245,8 +300,14 @@
             <div class="employee-actions">
                 <a href="/">Return to customer storefront</a>
                 <a href="{{ url_for('export_inventory_report') }}">Export Inventory Report (CSV)</a>
+                <a href="{{ url_for('employee_feedback') }}">View Customer Feedback{% if feedback_count is defined %} ({{ feedback_count }}){% endif %}</a>
                 <a href="{{ url_for('logout') }}">Employee Logout</a>
-                
+
+                <form method="POST" action="/create-backup">
+                    <input type="hidden" name="employee_name" value="{{ employee_name }}" />
+                    <button type="submit">Create Backup Now</button>
+                </form>
+
                 <form method="POST" action="/restore-backup">
                     <input type="hidden" name="employee_name" value="{{ employee_name }}" />
                     <button type="submit">Restore Latest Backup</button>
@@ -260,6 +321,7 @@
             <a class="ribbon-button" href="{{ url_for('employee_dashboard') }}">Inventory</a>
             <a class="ribbon-button" href="{{ url_for('employee_add_sale') }}">Manual Sale</a>
             <a class="ribbon-button" href="{{ url_for('employee_vendor_orders') }}">View Vendor Orders</a>
+            <a class="ribbon-button" href="{{ url_for('employee_feedback') }}">Feedback</a>
         </div>
 
         {% if restock_message %}
@@ -339,6 +401,43 @@
                     <button class="submit-button" type="submit">Update Inventory</button>
                 </form>
             </div>
+        </div>
+
+        <div class="panel full-width-panel">
+            <h2>Backup and Restore Management</h2>
+            <p class="procedure-text">
+                Use the controls below to create a backup of current inventory data or restore the most recent backup if data loss or corruption occurs.
+            </p>
+
+            <div class="backup-actions">
+                <form method="POST" action="/create-backup">
+                    <input type="hidden" name="employee_name" value="{{ employee_name }}" />
+                    <button class="inline-button" type="submit">Create Backup Now</button>
+                </form>
+
+                <form method="POST" action="/restore-backup">
+                    <input type="hidden" name="employee_name" value="{{ employee_name }}" />
+                    <button class="inline-button" type="submit">Restore Latest Backup</button>
+                </form>
+            </div>
+
+            <h3>Data Restoration Procedure</h3>
+            <ol class="procedure-list">
+                <li>Identify that system data has been lost, corrupted, or changed incorrectly.</li>
+                <li>Sign in to the employee dashboard using authorized employee credentials.</li>
+                <li>Select <strong>Restore Latest Backup</strong> to recover the most recent saved inventory backup.</li>
+                <li>Wait for the confirmation message indicating the restore completed successfully.</li>
+                <li>Review inventory records on the dashboard to confirm the data has been restored correctly.</li>
+                <li>Resume normal operations after verifying that the restored data is accurate.</li>
+            </ol>
+
+            <h3>Manual Backup Procedure</h3>
+            <ol class="procedure-list">
+                <li>Sign in to the employee dashboard.</li>
+                <li>Select <strong>Create Backup Now</strong> before making major inventory updates or administrative changes.</li>
+                <li>Wait for the confirmation message that the backup was created successfully.</li>
+                <li>Continue normal operations knowing a current backup is available if recovery is needed.</li>
+            </ol>
         </div>
     </div>
 </body>
