@@ -1,444 +1,159 @@
 <!DOCTYPE html>
+
 <html lang="en">
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Employee Dashboard</title>
     <style>
-        body {
-            font-family: Arial, sans-serif;
-            background-color: #eef3fb;
-            margin: 0;
-            padding: 20px;
-            color: #16325c;
-        }
+body {
+    font-family: Arial, sans-serif;
+    background-color: #eef3fb;
+    margin: 0;
+    padding: 20px;
+    color: #16325c;
+}
 
-        .page-wrapper {
-            max-width: 1240px;
-            margin: 0 auto;
-        }
+.page-wrapper {
+    max-width: 1240px;
+    margin: 0 auto;
+}
 
-        .employee-header {
-            background: #2f64e0;
-            color: white;
-            padding: 26px 30px;
-            border-radius: 20px;
-            margin-bottom: 18px;
-        }
+.employee-header {
+    background: #2f64e0;
+    color: white;
+    padding: 26px 30px;
+    border-radius: 20px;
+    margin-bottom: 18px;
+}
 
-        .employee-header h1 {
-            margin: 0 0 8px 0;
-            font-size: 42px;
-            font-weight: 700;
-        }
+.employee-header h1 {
+    margin: 0 0 8px 0;
+    font-size: 42px;
+}
 
-        .employee-header p {
-            margin: 0 0 18px 0;
-            font-size: 18px;
-        }
+.employee-actions a {
+    background: white;
+    color: #214fd1;
+    border-radius: 14px;
+    padding: 10px 16px;
+    text-decoration: none;
+}
 
-        .employee-actions {
-            display: flex;
-            gap: 12px;
-            flex-wrap: wrap;
-            align-items: center;
-        }
+.ribbon-bar {
+    display: flex;
+    gap: 8px;
+    background: #edf0f6;
+    padding: 8px;
+    border-radius: 18px;
+}
 
-        .employee-actions a,
-        .employee-actions button {
-            background: white;
-            color: #214fd1;
-            border: none;
-            border-radius: 14px;
-            padding: 12px 18px;
-            font-size: 16px;
-            font-weight: 700;
-            text-decoration: none;
-            cursor: pointer;
-        }
+.ribbon-button {
+    padding: 10px 14px;
+    border-radius: 10px;
+    text-decoration: none;
+    color: #1f3f8f;
+}
 
-        .employee-actions form {
-            margin: 0;
-        }
+.ribbon-button:hover {
+    background: white;
+}
 
-        .ribbon-bar {
-            display: flex;
-            gap: 8px;
-            align-items: center;
-            flex-wrap: wrap;
-            background: #edf0f6;
-            border-radius: 18px;
-            padding: 8px;
-            margin-bottom: 18px;
-            border: 1px solid #dde6f7;
-        }
+.panel {
+    background: white;
+    padding: 20px;
+    border-radius: 16px;
+}
 
-        .ribbon-button {
-            display: inline-block;
-            padding: 11px 16px;
-            background-color: transparent;
-            color: #1f3f8f;
-            text-decoration: none;
-            border-radius: 14px;
-            font-size: 15px;
-            font-weight: 600;
-            transition: 0.2s ease;
-        }
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
 
-        .ribbon-button.active,
-        .ribbon-button:hover {
-            background-color: white;
-            color: #1b1d2e;
-        }
+th, td {
+    padding: 10px;
+    border-bottom: 1px solid #ddd;
+}
 
-        .success-banner {
-            background: #dff4df;
-            color: #246b2a;
-            padding: 12px 16px;
-            border-radius: 12px;
-            margin-bottom: 16px;
-            font-weight: 700;
-            font-size: 15px;
-        }
+.submit-button {
+    width: 10%;
+    padding: 12px;
+    background: #2f64e0;
+    color: white;
+    border: none;
+    border-radius: 10px;
+}
+</style>
+```
 
-        .summary-row {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(180px, 240px));
-            gap: 14px;
-            margin-bottom: 18px;
-            justify-content: start;
-        }
-
-        .summary-card {
-            background: white;
-            border: 1px solid #d8e3fb;
-            border-radius: 16px;
-            padding: 16px 18px;
-        }
-
-        .summary-card h3 {
-            margin: 0 0 8px 0;
-            font-size: 15px;
-            color: #214fd1;
-        }
-
-        .summary-card p {
-            margin: 0;
-            font-size: 24px;
-            font-weight: 700;
-            color: #16325c;
-        }
-
-        .dashboard-grid {
-            display: grid;
-            grid-template-columns: 1.45fr 1fr;
-            gap: 20px;
-        }
-
-        .panel {
-            background: #f9fbff;
-            border: 1px solid #bfd3fb;
-            border-radius: 22px;
-            padding: 22px;
-        }
-
-        .panel h2 {
-            margin-top: 0;
-            margin-bottom: 20px;
-            color: #214fd1;
-            font-size: 22px;
-        }
-
-        .panel h3 {
-            margin-top: 0;
-            margin-bottom: 12px;
-            color: #214fd1;
-            font-size: 18px;
-        }
-
-        .full-width-panel {
-            margin-top: 20px;
-        }
-
-        .procedure-list {
-            padding-left: 22px;
-            color: #335c99;
-            line-height: 1.7;
-            margin-top: 0;
-            margin-bottom: 18px;
-        }
-
-        .procedure-text {
-            color: #335c99;
-            margin-bottom: 18px;
-            line-height: 1.6;
-        }
-
-        .backup-actions {
-            display: flex;
-            gap: 12px;
-            flex-wrap: wrap;
-            margin-bottom: 20px;
-        }
-
-        .backup-actions form {
-            margin: 0;
-        }
-
-        table {
-            width: 100%;
-            border-collapse: collapse;
-        }
-
-        th, td {
-            text-align: left;
-            padding: 13px 10px;
-            border-bottom: 1px solid #d8e3fb;
-            font-size: 16px;
-        }
-
-        th {
-            color: #214fd1;
-            font-size: 17px;
-        }
-
-        label {
-            display: block;
-            font-size: 16px;
-            font-weight: 700;
-            color: #214fd1;
-            margin-bottom: 8px;
-            margin-top: 14px;
-        }
-
-        input, select {
-            width: 100%;
-            padding: 14px;
-            font-size: 15px;
-            border-radius: 12px;
-            border: 1px solid #8fb6ff;
-            box-sizing: border-box;
-            background: white;
-        }
-
-        .submit-button {
-            width: 100%;
-            margin-top: 20px;
-            padding: 14px;
-            font-size: 16px;
-            font-weight: 700;
-            color: white;
-            background: #2f64e0;
-            border: none;
-            border-radius: 12px;
-            cursor: pointer;
-        }
-
-        .submit-button:hover {
-            background: #1f4fbf;
-        }
-
-        .inline-button {
-            background: #2f64e0;
-            color: white;
-            border: none;
-            border-radius: 12px;
-            padding: 12px 18px;
-            font-size: 15px;
-            font-weight: 700;
-            cursor: pointer;
-        }
-
-        .inline-button:hover {
-            background: #1f4fbf;
-        }
-
-        @media (max-width: 1050px) {
-            .dashboard-grid {
-                grid-template-columns: 1fr;
-            }
-        }
-
-        @media (max-width: 700px) {
-            body {
-                padding: 14px;
-            }
-
-            .employee-header {
-                padding: 20px;
-            }
-
-            .employee-header h1 {
-                font-size: 32px;
-            }
-
-            .employee-header p {
-                font-size: 16px;
-            }
-
-            .summary-row {
-                grid-template-columns: 1fr;
-            }
-
-            .ribbon-button {
-                width: 100%;
-                text-align: center;
-            }
-
-            .backup-actions {
-                flex-direction: column;
-            }
-        }
-    </style>
 </head>
 <body>
-    <div class="page-wrapper">
-        <div class="employee-header">
-            <h1>Employee Dashboard</h1>
-            <p>Signed in as {{ employee_name if employee_name else 'Store Employee' }}.</p>
+<div class="page-wrapper">
 
-            <div class="employee-actions">
-                <a href="/">Return to customer storefront</a>
-                <a href="{{ url_for('export_inventory_report') }}">Export Inventory Report (CSV)</a>
-                <a href="{{ url_for('employee_feedback') }}">View Customer Feedback{% if feedback_count is defined %} ({{ feedback_count }}){% endif %}</a>
-                <a href="{{ url_for('logout') }}">Employee Logout</a>
+```
+<div class="employee-header">
+    <h1>Employee Dashboard</h1>
+    <p>Signed in as {{ employee_name if employee_name else 'Store Employee' }}</p>
 
-                <form method="POST" action="/create-backup">
-                    <input type="hidden" name="employee_name" value="{{ employee_name }}" />
-                    <button type="submit">Create Backup Now</button>
-                </form>
-
-                <form method="POST" action="/restore-backup">
-                    <input type="hidden" name="employee_name" value="{{ employee_name }}" />
-                    <button type="submit">Restore Latest Backup</button>
-                </form>
-            </div>
-        </div>
-
-        <div class="ribbon-bar">
-            <a class="ribbon-button active" href="{{ url_for('employee_dashboard') }}">Dashboard</a>
-            <a class="ribbon-button" href="{{ url_for('employee_sales_log') }}">Sales</a>
-            <a class="ribbon-button" href="{{ url_for('employee_dashboard') }}">Inventory</a>
-            <a class="ribbon-button" href="{{ url_for('employee_add_sale') }}">Manual Sale</a>
-            <a class="ribbon-button" href="{{ url_for('employee_vendor_orders') }}">View Vendor Orders</a>
-            <a class="ribbon-button" href="{{ url_for('employee_feedback') }}">Feedback</a>
-        </div>
-
-        {% if restock_message %}
-            <div class="success-banner">{{ restock_message }}</div>
-        {% endif %}
-
-        <div class="summary-row">
-            <div class="summary-card">
-                <h3>Total Orders</h3>
-                <p>{{ total_orders if total_orders is defined else 0 }}</p>
-            </div>
-            <div class="summary-card">
-                <h3>Total Revenue</h3>
-                <p>${{ "%.2f"|format(total_revenue if total_revenue is defined else 0) }}</p>
-            </div>
-        </div>
-
-        <div class="dashboard-grid">
-            <div class="panel">
-                <h2>Current Inventory Overview</h2>
-
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Title</th>
-                            <th>Author</th>
-                            <th>Category</th>
-                            <th>Inventory</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        {% for book in books %}
-                        <tr>
-                            <td>{{ book.title }}</td>
-                            <td>{{ book.author }}</td>
-                            <td>{{ book.category }}</td>
-                            <td>{{ book.inventory }}</td>
-                        </tr>
-                        {% endfor %}
-                    </tbody>
-                </table>
-            </div>
-
-            <div class="panel">
-                <h2>Receive Invoice / Add Inventory</h2>
-
-                <form method="POST" action="/employee-restock">
-                    <input type="hidden" name="employee_name" value="{{ employee_name }}" />
-
-                    <label for="book_id">Select Book</label>
-                    <select name="book_id" id="book_id" required>
-                        {% for book in books %}
-                        <option value="{{ book.id }}">
-                            {{ book.title }} — current stock: {{ book.inventory }}
-                        </option>
-                        {% endfor %}
-                    </select>
-
-                    <label for="invoice_number">Invoice Number</label>
-                    <input
-                        type="text"
-                        id="invoice_number"
-                        name="invoice_number"
-                        placeholder="Enter invoice number"
-                    />
-
-                    <label for="quantity_received">Quantity Received</label>
-                    <input
-                        type="number"
-                        id="quantity_received"
-                        name="quantity_received"
-                        min="1"
-                        placeholder="Enter quantity received"
-                        required
-                    />
-
-                    <button class="submit-button" type="submit">Update Inventory</button>
-                </form>
-            </div>
-        </div>
-
-        <div class="panel full-width-panel">
-            <h2>Backup and Restore Management</h2>
-            <p class="procedure-text">
-                Use the controls below to create a backup of current inventory data or restore the most recent backup if data loss or corruption occurs.
-            </p>
-
-            <div class="backup-actions">
-                <form method="POST" action="/create-backup">
-                    <input type="hidden" name="employee_name" value="{{ employee_name }}" />
-                    <button class="inline-button" type="submit">Create Backup Now</button>
-                </form>
-
-                <form method="POST" action="/restore-backup">
-                    <input type="hidden" name="employee_name" value="{{ employee_name }}" />
-                    <button class="inline-button" type="submit">Restore Latest Backup</button>
-                </form>
-            </div>
-
-            <h3>Data Restoration Procedure</h3>
-            <ol class="procedure-list">
-                <li>Identify that system data has been lost, corrupted, or changed incorrectly.</li>
-                <li>Sign in to the employee dashboard using authorized employee credentials.</li>
-                <li>Select <strong>Restore Latest Backup</strong> to recover the most recent saved inventory backup.</li>
-                <li>Wait for the confirmation message indicating the restore completed successfully.</li>
-                <li>Review inventory records on the dashboard to confirm the data has been restored correctly.</li>
-                <li>Resume normal operations after verifying that the restored data is accurate.</li>
-            </ol>
-
-            <h3>Manual Backup Procedure</h3>
-            <ol class="procedure-list">
-                <li>Sign in to the employee dashboard.</li>
-                <li>Select <strong>Create Backup Now</strong> before making major inventory updates or administrative changes.</li>
-                <li>Wait for the confirmation message that the backup was created successfully.</li>
-                <li>Continue normal operations knowing a current backup is available if recovery is needed.</li>
-            </ol>
-        </div>
+    <div class="employee-actions">
+        <a href="/">Storefront</a>
+        <a href="{{ url_for('logout') }}">Logout</a>
     </div>
+</div>
+
+<div class="ribbon-bar">
+    <a class="ribbon-button active" href="{{ url_for('employee_dashboard') }}">Dashboard</a>
+    <a class="ribbon-button" href="{{ url_for('employee_sales_log') }}">Sales</a>
+    <a class="ribbon-button" href="{{ url_for('employee_add_sale') }}">Manual Sale</a>
+    <a class="ribbon-button" href="{{ url_for('employee_vendor_orders') }}">Orders</a>
+    <a class="ribbon-button" href="{{ url_for('employee_feedback', tab='open') }}">
+        Feedback{% if feedback_count is defined %} ({{ feedback_count }}){% endif %}
+    </a>
+    <a class="ribbon-button" href="{{ url_for('backup_page') }}">Emergency</a>
+</div>
+
+<div class="summary-row">
+    <div class="summary-card">
+        <h3>Total Orders</h3>
+        <p>{{ total_orders }}</p>
+    </div>
+    <div class="summary-card">
+        <h3>Total Revenue</h3>
+        <p>${{ "%.2f"|format(total_revenue) }}</p>
+    </div>
+</div>
+
+<div class="dashboard-grid">
+    <div class="panel">
+        <h2>Inventory</h2>
+        <table>
+            <tr><th>Title</th><th>Stock</th></tr>
+            {% for book in books %}
+            <tr>
+                <td>{{ book.title }}</td>
+                <td>{{ book.inventory }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+
+    <div class="panel">
+        <h2>Add Inventory</h2>
+        <form method="POST" action="/employee-restock">
+            <select name="book_id">
+                {% for book in books %}
+                <option value="{{ book.id }}">{{ book.title }}</option>
+                {% endfor %}
+            </select>
+
+            <input type="number" name="quantity_received" placeholder="Quantity" required>
+
+            <button class="submit-button">Update</button>
+        </form>
+    </div>
+</div>
+```
+
+</div>
 </body>
 </html>
