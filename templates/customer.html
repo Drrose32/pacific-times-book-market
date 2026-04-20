@@ -642,47 +642,38 @@
 
     <section class="feedback-section">
         <h2 class="section-title">What Our Customers Say</h2>
+        <p class="section-subtitle">See real customer feedback and how we respond.</p>
 
         {% if feedback %}
             <div class="feedback-list">
                 {% for item in feedback %}
                     <div class="feedback-item">
-                        <strong>{{ item.name }}</strong>
-                        <p>{{ item.message }}</p>
+                        <strong>{{ item.name if item.name else 'Anonymous' }}</strong>
+
+                        <p>
+                            <strong>Customer Feedback:</strong><br>
+                            {{ item.message }}
+                        </p>
+
+                        {% if item.manager_response and item.manager_response|trim %}
+                            <div style="background:#eef6ff; padding:10px; border-radius:8px; margin-top:8px;">
+                                <strong>Our Response:</strong><br>
+                                {{ item.manager_response }}
+                            </div>
+                        {% else %}
+                            <div style="background:#f7f7f7; padding:10px; border-radius:8px; margin-top:8px; color:#666;">
+                                <strong>Our Response:</strong><br>
+                                Thank you for your feedback. A response will be posted soon.
+                            </div>
+                        {% endif %}
                     </div>
                 {% endfor %}
             </div>
         {% else %}
-            <div class="empty-message">No feedback yet. Be the first to share your thoughts!</div>
+            <div class="empty-message">
+                No feedback yet. Be the first to share your thoughts!
+            </div>
         {% endif %}
-    </section>
-
-    <section class="feedback-section">
-        <h2 class="section-title">How We Respond to Feedback</h2>
-        <p class="section-subtitle">We value our customers and take action on every suggestion.</p>
-
-        <div class="feedback-list">
-            <div class="feedback-item">
-                <strong>Customer Feedback:</strong>
-                <p>"I wish there were more mystery books available."</p>
-                <strong style="display:block; margin-top:10px;">Action Taken:</strong>
-                <p style="color: #1d4ed8;">Added 5 new mystery titles to our inventory this month.</p>
-            </div>
-
-            <div class="feedback-item">
-                <strong>Customer Feedback:</strong>
-                <p>"Checkout process could be faster."</p>
-                <strong style="display:block; margin-top:10px;">Action Taken:</strong>
-                <p style="color: #1d4ed8;">Simplified cart layout and reduced checkout steps.</p>
-            </div>
-
-            <div class="feedback-item">
-                <strong>Customer Feedback:</strong>
-                <p>"It would be nice to see low stock warnings."</p>
-                <strong style="display:block; margin-top:10px;">Action Taken:</strong>
-                <p style="color: #1d4ed8;">Added inventory alerts to highlight low and out-of-stock books.</p>
-            </div>
-        </div>
     </section>
 </body>
 </html>
